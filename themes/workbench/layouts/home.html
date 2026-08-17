@@ -1,0 +1,67 @@
+{{ define "main" }}
+
+  {{/* Intro window -- content comes from content/_index.md. */}}
+  <section class="wb-window">
+    {{ partial "window-titlebar.html" site.Title }}
+    <div class="wb-window-body wb-prose">
+      {{ .Content }}
+    </div>
+    {{ partial "window-sizing.html" }}
+  </section>
+
+  {{/* The Workbench drawer grid. */}}
+  <section class="wb-window">
+    {{ partial "window-titlebar.html" "Workbench" }}
+    <div class="wb-window-body">
+      {{- $drawers := slice
+        (dict "path" "/machines"  "label" "Machines"  "disk" true
+              "caption" "Every machine, its board revision, and how dead it currently is.")
+        (dict "path" "/log"       "label" "Log"       "disk" false
+              "caption" "The restoration diary, in order, including the wrong turns.")
+        (dict "path" "/reference" "label" "Reference" "disk" false
+              "caption" "What the chips on these boards actually do, and why it mattered.")
+        (dict "path" "/watched" "label" "Watched" "disk" false
+              "caption" "What I watched to learn this, in order, and what each gave me.")
+        (dict "path" "/resources" "label" "Resources" "disk" false
+              "caption" "Tools, channels, schematics and parts sources worth keeping.")
+        (dict "path" "/about"     "label" "About"     "disk" false
+              "caption" "Who is doing this, and how little they knew when they started.")
+      }}
+      <ul class="wb-icon-grid">
+        {{- range $drawer := $drawers }}
+          {{- with site.GetPage $drawer.path }}
+            <li>
+              <a class="wb-icon" href="{{ .RelPermalink }}">
+                <span class="wb-icon-glyph{{ if $drawer.disk }} wb-icon-glyph--disk{{ end }}" aria-hidden="true"></span>
+                <span class="wb-icon-label">{{ $drawer.label }}</span>
+                <span class="wb-icon-caption">{{ $drawer.caption }}</span>
+              </a>
+            </li>
+          {{- end }}
+        {{- end }}
+      </ul>
+    </div>
+    {{ partial "window-sizing.html" }}
+  </section>
+
+  {{/* Latest activity, as a Workbench-ish dotted-leader listing. */}}
+  {{- with first 8 (where site.RegularPages "Section" "log") }}
+    <section class="wb-window">
+      {{ partial "window-titlebar.html" "Latest activity" }}
+      <div class="wb-window-body">
+        <ul class="wb-leader-list">
+          {{- range . }}
+            <li class="wb-leader">
+              <span class="wb-leader-date">{{ .Date.Format "02-Jan-2006" }}</span>
+              <span class="wb-leader-text"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+              <span class="wb-leader-fill" aria-hidden="true"></span>
+              <span class="wb-leader-status">{{ partial "verdict-badge.html" .Params.outcome }}</span>
+            </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{ partial "window-sizing.html" }}
+    </section>
+  {{- end }}
+
+{{ end }}

@@ -1,0 +1,37 @@
+# Schematics, hardware databases and documentation.
+#
+# URLs added from memory and not yet checked -- verify before relying on any of
+# them. Where I was not confident enough to write a URL at all, the field is
+# left empty rather than guessed.
+
+title: "Reference"
+order: 20
+blurb: >
+  Where the actual facts live: board layouts, chip pinouts, revision differences
+  and schematics. A continuity test is only meaningful against a documented
+  expected connection, so this section does most of the work.
+
+items:
+  - name: "Big Book of Amiga Hardware"
+    url: "https://amiga.resource.cx/"
+    description: "Database of Amiga models, expansions and peripherals, with specifications and photographs."
+    tags: ["database", "hardware"]
+    verified: false
+
+  - name: "Amiga Hardware Reference Manual"
+    url: ""
+    description: "Commodore's own documentation of the custom chips and how the hardware fits together. Written for developers, but the chip descriptions are useful when diagnosing."
+    tags: ["documentation", "custom chips"]
+    verified: false
+
+  - name: "RetroSix Wiki"
+    url: "https://retrosix.wiki"
+    description: "Repair wiki for retro hardware -- guides, annotated pinouts, board information and per-pin signal references. Free, funded by donations: if it helps you, pay them something. Check how much Amiga coverage it has and tighten this description."
+    tags: ["wiki", "repair", "guides", "donations"]
+    verified: true
+
+  - name: "A500+ schematics"
+    url: ""
+    description: "Needed before any serious continuity work. Track down the correct set for this board revision rather than an A500 set -- the boards differ."
+    tags: ["schematic", "todo"]
+    verified: false

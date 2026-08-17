@@ -1,0 +1,14 @@
+name = "Workbench"
+license = "MIT"
+licenselink = ""
+description = "An AmigaOS Workbench homage for restoration logs. Pure CSS chrome -- no bitmap assets, no webfonts, no AmigaOS assets of any kind."
+homepage = ""
+tags = ["retro", "amiga", "workbench", "blog", "documentation"]
+features = ["restoration logs", "structured machine data", "resource directory"]
+# 0.158 is the floor: the templates use hugo.Data (0.156+) and
+# .Language.Locale (0.158+), both of which replaced now-deprecated APIs.
+min_version = "0.158.0"
+
+[author]
+  name = "Lee Turner"
+  homepage = "https://leeturner.me"

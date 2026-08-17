@@ -1,0 +1,13 @@
+{{- /* A Workbench window inside prose.
+
+       {{< window title="DF0:Diagnostics" >}}
+       Markdown goes here.
+       {{< /window >}}
+*/ -}}
+<section class="wb-window" style="margin: 1.5rem 0;">
+  {{ partial "window-titlebar.html" (.Get "title" | default "Window") }}
+  <div class="wb-window-body">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+  {{ partial "window-sizing.html" }}
+</section>

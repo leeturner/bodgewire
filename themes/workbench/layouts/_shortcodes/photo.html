@@ -1,0 +1,28 @@
+{{- /* A photo from the current page bundle.
+
+       {{< photo src="corrosion-closeup.jpg" alt="..." caption="..." >}}
+
+       Fails the build if the file is not in the bundle, rather than rendering a
+       broken image -- a missing photo in a restoration record is a mistake worth
+       stopping for.
+
+       Note that errorf marks the build failed but does not halt template
+       execution, so the render path is guarded rather than left to run on with a
+       nil image and bury the useful message under a nil-pointer error. */ -}}
+
+{{- $src := .Get "src" -}}
+
+{{- if not $src -}}
+  {{- errorf "photo shortcode: src is required (%s)" .Position -}}
+{{- else -}}
+  {{- with .Page.Resources.GetMatch $src -}}
+    {{- partial "photo-figure.html" (dict
+        "img"     .
+        "alt"     ($.Get "alt")
+        "caption" ($.Get "caption")
+        "sizes"   ($.Get "sizes")
+    ) -}}
+  {{- else -}}
+    {{- errorf "photo shortcode: %q not found in page bundle %q (%s)" $src $.Page.Path $.Position -}}
+  {{- end -}}
+{{- end -}}

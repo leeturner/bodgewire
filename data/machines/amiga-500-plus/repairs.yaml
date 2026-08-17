@@ -1,0 +1,23 @@
+# Everything actually done to the board, in order, including the things that
+# turned out to be incomplete or wrong.
+
+repairs:
+  - date: ""
+    description: "Desoldered and removed the leaking real-time clock battery"
+    outcome: "suspect"
+    notes: >
+      Stopped the leak but left the residue in place, which continued to attack
+      the board in storage. Recorded here as done-but-insufficient rather than
+      done, because that is what it was.
+
+  - date: "2026-08-17"
+    description: "Removed Gary (U5) from its socket to inspect underneath"
+    outcome: "ok"
+    notes: >
+      Revealed heavy corrosion on the chip legs, the socket contacts and the board
+      beneath the socket. Gary is currently out of the machine.
+
+  - date: ""
+    description: "Neutralise residue with white vinegar, rinse with distilled water, clean with 99% IPA, dry thoroughly"
+    outcome: ""
+    notes: "Photograph the board fully before starting."

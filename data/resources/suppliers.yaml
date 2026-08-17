@@ -1,0 +1,33 @@
+# Where to buy components, consumables and Amiga-specific parts.
+
+title: "Suppliers"
+order: 50
+blurb: >
+  Sourcing is a real part of this hobby: generic passives and logic chips come
+  from the big distributors, while anything Amiga-specific comes from a much
+  smaller set of specialists.
+
+items:
+  - name: "AmigaKit"
+    url: ""
+    description: "Amiga-specific parts, upgrades and accessories."
+    tags: ["amiga", "specialist"]
+    verified: false
+
+  - name: "Individual Computers"
+    url: ""
+    description: "Amiga hardware manufacturer -- replacement and upgrade boards."
+    tags: ["amiga", "specialist"]
+    verified: false
+
+  - name: "Mouser"
+    url: ""
+    description: "General component distributor -- passives, logic, connectors, sockets."
+    tags: ["components", "distributor"]
+    verified: false
+
+  - name: "Farnell"
+    url: ""
+    description: "General component distributor. UK stock, useful for next-day passives."
+    tags: ["components", "distributor", "uk"]
+    verified: false

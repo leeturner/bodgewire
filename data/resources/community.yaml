@@ -1,0 +1,29 @@
+# Forums and communities. Worth recording carefully, because these are where the
+# answers actually are -- and in the case of Discord, where they subsequently
+# become impossible to find again.
+
+title: "Community"
+order: 40
+blurb: >
+  Where to ask. A restoration thread on a forum gets you help while you work,
+  which a private log never will -- so the two are complementary rather than
+  competing.
+
+items:
+  - name: "English Amiga Board"
+    url: "https://eab.abime.net/"
+    description: "The main English-language Amiga forum. Long-running hardware repair threads, and people who have seen your fault before."
+    tags: ["forum", "amiga"]
+    verified: false
+
+  - name: "AmiBay"
+    url: ""
+    description: "Buying, selling and trading Amiga hardware and parts."
+    tags: ["marketplace", "parts"]
+    verified: false
+
+  - name: "CRG's Discord"
+    url: "https://www.youtube.com/@CRG"
+    description: "The Discord I'm a member of, run by the CRG YouTube channel. Fast, generous answers -- and completely unsearchable six months later, which is part of why this site exists. Link goes to the channel; the invite is there."
+    tags: ["discord", "chat"]
+    verified: true

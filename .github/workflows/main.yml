@@ -1,0 +1,48 @@
+# Workflow to build and deploy the site to GitHub Pages using Hugo.
+#
+# hugo-version is 'latest', matching the other Hugo sites in this workspace. The
+# theme here is hand-written, so a Hugo release can in principle break the build
+# without us choosing it -- the mitigation is keeping the local binary on latest
+# too, so breakage shows up in `hugo server` before it shows up in CI.
+#
+# One deliberate difference from the other sites: deployment uses the automatic
+# GITHUB_TOKEN rather than a personal access token in secrets.TOKEN, so there is
+# no PAT to create or rotate. This needs Settings > Actions > General > Workflow
+# permissions set to "Read and write permissions".
+
+name: github pages
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Clean public directory
+        run: rm -rf public
+
+      - name: Build
+        run: hugo --gc --minify
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public

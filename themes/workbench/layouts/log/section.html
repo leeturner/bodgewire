@@ -1,0 +1,46 @@
+{{ define "main" }}
+  <section class="wb-window">
+    {{ partial "window-titlebar.html" .Title }}
+
+    {{- with .Content }}
+      <div class="wb-window-body wb-prose">{{ . }}</div>
+    {{- end }}
+
+    <div class="wb-window-body wb-window-body-flush">
+      <div class="wb-table-scroll">
+        <table class="wb-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col" class="wb-wrap">Entry</th>
+              <th scope="col">Machine</th>
+              <th scope="col">Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{- range .Paginator.Pages }}
+              <tr>
+                <td>{{ .Date.Format "2006-01-02" }}</td>
+                <td class="wb-wrap"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+                <td>
+                  {{- with .Params.machine }}
+                    {{- with site.GetPage (printf "/machines/%s" .) }}
+                      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                    {{- else }}
+                      {{ . }}
+                    {{- end }}
+                  {{- end }}
+                </td>
+                <td>{{ partial "verdict-badge.html" .Params.outcome }}</td>
+              </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {{ partial "window-sizing.html" }}
+  </section>
+
+  {{ template "_internal/pagination.html" . }}
+{{ end }}

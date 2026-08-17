@@ -1,0 +1,27 @@
+# The machine's identity and current overall state.
+#
+# Anything not yet confirmed by looking at the actual board is left blank or
+# marked, rather than filled in with a plausible guess.
+
+model: "Amiga 500+"
+
+# Read from the silkscreen, bottom right: "C= A500+ REV 8A".
+revision: "8A"
+
+# Two barcode labels on the board read "A500+ PCBA" plus a long number -- copy the
+# digits off the board rather than from a photo.
+serial: ""
+
+# The ROM socket is EMPTY, so there is no Kickstart in this machine at all.
+kickstart: "None fitted -- ROM socket empty"
+
+# Gift from a friend, passed on as a known non-working machine. Date unknown.
+acquired: "Gift from a friend"
+
+condition: "Real-time clock battery leaked. Battery removed early, residue not neutralised, board then stored for an extended period with residue in place. Corrosion spread well beyond the battery footprint: U12/U13 solder joints, nearby vias and resistor legs, adjacent header pins, and heavily onto Gary (U5) and its socket. Kickstart ROM absent. Extent of trace damage not yet mapped."
+
+# One of: dead, in progress, alive. Drives the badge colour.
+status: "in progress"
+
+# Rough percentage, entirely subjective, shown as a blocky progress bar.
+progress: 5

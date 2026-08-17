@@ -1,0 +1,22 @@
+{{- /* The strip across the top of a Workbench screen: title on the left, a
+       menu where Workbench had its pull-downs, and the free-memory readout on
+       the right. The memory figures are decorative and come from config. */ -}}
+<header class="wb-screen-bar">
+  <span class="wb-screen-bar-title">
+    <a href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  </span>
+
+  <nav aria-label="Main">
+    <ul class="wb-screen-bar-menu">
+      {{- range site.Menus.main }}
+        <li>
+          <a href="{{ .URL }}"{{ if $.IsMenuCurrent .Menu . }} aria-current="page"{{ else if $.HasMenuCurrent .Menu . }} aria-current="true"{{ end }}>{{ .Name }}</a>
+        </li>
+      {{- end }}
+    </ul>
+  </nav>
+
+  <span class="wb-screen-bar-mem">
+    Chip&nbsp;{{ site.Params.chipRam }}&nbsp;free, Fast&nbsp;{{ site.Params.fastRam }}&nbsp;free
+  </span>
+</header>

@@ -1,0 +1,134 @@
+{{ define "main" }}
+
+  {{/* Where this chip is fitted is derived by looking at every machine's parts
+       list for a `chip:` key matching this page's chipKey, rather than being
+       restated here. A chip's function is family-level; its designator belongs to
+       a particular board revision, so the mapping lives with the machine. */}}
+  {{- $key := .Params.chipKey }}
+  {{- $fitted := slice }}
+  {{- if $key }}
+    {{- range where site.RegularPages "Section" "machines" }}
+      {{- $machine := . }}
+      {{- with .Params.dataKey }}
+        {{- with index hugo.Data.machines . }}
+          {{- with .parts }}{{ with .parts }}
+            {{- range . }}
+              {{- if and .chip (eq .chip $key) }}
+                {{- $fitted = $fitted | append (dict
+                    "page"   $machine
+                    "ref"    (or .ref "")
+                    "part"   (or .part "")
+                    "status" (or .status "")
+                ) }}
+              {{- end }}
+            {{- end }}
+          {{ end }}{{ end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+
+  <article class="wb-window">
+    {{ partial "window-titlebar.html" .Title }}
+    <div class="wb-window-body">
+
+      {{- /* Kept deliberately short. A partial entry usually has real content at
+             the top, so the banner should flag the state without implying nothing
+             has been written -- the unwritten sections say so themselves further
+             down, and the Reference listing shows a "stub" badge. */ -}}
+      {{- if .Params.stub }}
+        <aside class="wb-requester">
+          <div class="wb-requester-body">
+            <p class="wb-requester-title">Work In Progress</p>
+            <p>Still being written. What is here is observed or credited; the gaps
+               below are deliberately blank rather than guessed.</p>
+          </div>
+          <div class="wb-requester-buttons"><span class="wb-button">Continue</span></div>
+        </aside>
+      {{- end }}
+
+      {{- with .Params.partNumbers }}
+        <div class="wb-table-scroll">
+          <table class="wb-table">
+            <tbody>
+              <tr>
+                <th scope="row">Part numbers</th>
+                <td class="wb-wrap">{{ delimit . ", " }}</td>
+              </tr>
+              {{- with $.Params.aka }}
+                <tr><th scope="row">Also known as</th><td class="wb-wrap">{{ delimit . ", " }}</td></tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      {{- end }}
+
+      {{- with $fitted }}
+        <div class="wb-panel">
+          <span class="wb-panel-title">Fitted in</span>
+          <div class="wb-table-scroll">
+            <table class="wb-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="wb-wrap">Machine</th>
+                  <th scope="col">Designator</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{- range . }}
+                  <tr>
+                    <td class="wb-wrap"><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></td>
+                    <td>{{ or .ref "--" }}</td>
+                    <td>{{ partial "verdict-badge.html" .status }}</td>
+                  </tr>
+                {{- end }}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {{- end }}
+
+      <div class="wb-prose" style="margin-top: 1.5rem;">{{ .Content }}</div>
+
+      {{/* There is deliberately no pinout table here. Pinouts and signal
+           references are other people's compiled work -- link to them and say so,
+           rather than republishing and removing the reason to visit. See the note
+           in content/reference/_index.md. */}}
+
+      {{- with .Params.sources }}
+        <div class="wb-panel">
+          <span class="wb-panel-title">Sources</span>
+          <ul>
+            {{- range . }}
+              <li>
+                {{- if .url }}
+                  <a href="{{ .url }}" rel="noopener external">{{ .title }}</a>
+                {{- else }}
+                  {{ .title }}
+                {{- end }}
+                {{- with .note }} &mdash; {{ . }}{{ end }}
+              </li>
+            {{- end }}
+          </ul>
+        </div>
+      {{- end }}
+
+    </div>
+    {{ partial "window-sizing.html" }}
+  </article>
+
+  {{/* Photographs are referenced from wherever they were taken, never copied
+       here. Note that a photo of a chip is machine-specific while the rest of this
+       page is family-level, so captions should say which board they are of. */}}
+  {{- with .Params.photos }}
+    <section class="wb-window">
+      {{ partial "window-titlebar.html" "Photographs" }}
+      <div class="wb-window-body">
+        {{ partial "photo-gallery.html" (dict "photos" . "page" $) }}
+      </div>
+      {{ partial "window-sizing.html" }}
+    </section>
+  {{- end }}
+
+{{ end }}

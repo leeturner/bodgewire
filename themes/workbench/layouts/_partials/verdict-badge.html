@@ -1,0 +1,9 @@
+{{- /* Renders a verdict as a badge, matching the status badges on machine
+       listings. Takes the verdict string.
+
+       The colour is derived from verdict-class.html rather than re-listing the
+       vocabulary, so there is exactly one place where "low means amber" is
+       decided. An empty or unrecognised verdict renders as a grey "pending". */ -}}
+{{- $class := printf "%v" (partial "verdict-class.html" .) -}}
+{{- $variant := strings.TrimPrefix "wb-" $class -}}
+<span class="wb-badge wb-badge--{{ $variant }}">{{ or . "pending" }}</span>

@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <section class="wb-window">
+    {{ partial "window-titlebar.html" (printf "Tagged: %s" .Title) }}
+    <div class="wb-window-body">
+      {{- with .Content }}<div class="wb-prose">{{ . }}</div>{{ end }}
+      <ul class="wb-leader-list">
+        {{- range .Pages }}
+          <li class="wb-leader">
+            <span class="wb-leader-date">{{ .Date.Format "02-Jan-2006" }}</span>
+            <span class="wb-leader-text"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+            <span class="wb-leader-fill" aria-hidden="true"></span>
+            <span class="wb-leader-status">{{ partial "verdict-badge.html" .Params.outcome }}</span>
+          </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{ partial "window-sizing.html" }}
+  </section>
+{{ end }}

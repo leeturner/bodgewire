@@ -1,0 +1,14 @@
+{{- /* Renders a machine or fault status as a badge. Takes the status string.
+       Anything unrecognised renders as "unknown" rather than silently losing
+       the value, so a typo in the data shows up on the page. */ -}}
+{{- $status := . | default "unknown" }}
+{{- $key := lower $status }}
+{{- $variant := "unknown" }}
+{{- if in (slice "alive" "working" "restored" "boots" "fixed" "resolved") $key }}
+  {{- $variant = "alive" }}
+{{- else if in (slice "dead" "broken" "not working" "unresolved") $key }}
+  {{- $variant = "dead" }}
+{{- else if in (slice "in progress" "in-progress" "diagnosing" "cleaning" "under repair" "investigating") $key }}
+  {{- $variant = "working" }}
+{{- end }}
+<span class="wb-badge wb-badge--{{ $variant }}">{{ $status }}</span>

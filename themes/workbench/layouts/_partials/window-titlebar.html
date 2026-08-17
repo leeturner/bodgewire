@@ -1,0 +1,19 @@
+{{- /* Window title bar: close gadget, title, hatched filler, depth gadget.
+
+       Hugo partials cannot wrap inner content, so a window is assembled in the
+       calling template as:
+
+         <section class="wb-window">
+           {{ partial "window-titlebar.html" "Restoration Log" }}
+           <div class="wb-window-body"> ... </div>
+           {{ partial "window-sizing.html" }}
+         </section>
+
+       Takes the title string as its context. */ -}}
+<div class="wb-window-titlebar">
+  <span class="wb-window-gadget" style="border-left: none; border-right: 2px solid var(--wb-ink);" aria-hidden="true">&#9744;</span>
+  <h2 class="wb-window-title">{{ . }}</h2>
+  <span class="wb-window-hatch" aria-hidden="true"></span>
+  <span class="wb-window-gadget" aria-hidden="true">&#9636;</span>
+  <span class="wb-window-gadget" aria-hidden="true">&#9635;</span>
+</div>

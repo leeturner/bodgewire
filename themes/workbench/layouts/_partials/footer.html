@@ -1,0 +1,7 @@
+<footer class="wb-footer">
+  <p>
+    {{ site.Title }} &mdash; {{ site.Params.description }}
+    {{- with .OutputFormats.Get "rss" }} &middot; <a href="{{ .RelPermalink }}">Feed</a>{{ end }}
+  </p>
+  <p>Not affiliated with, endorsed by, or in possession of the rights to anything Amiga. Just fond of it.</p>
+</footer>

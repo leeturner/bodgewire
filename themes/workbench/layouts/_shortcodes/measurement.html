@@ -1,0 +1,11 @@
+{{- /* An inline meter reading, for use mid-sentence.
+
+       {{< measurement point="5V rail" expected="5V" measured="4.72V" verdict="low" >}}
+*/ -}}
+{{- $verdict := .Get "verdict" -}}
+<span class="wb-measurement">
+  <span class="wb-measurement-point">{{ .Get "point" }}</span>
+  {{- with .Get "expected" }} <span class="wb-measurement-sep">exp</span> {{ . }}{{ end }}
+  {{- with .Get "measured" }} <span class="wb-measurement-sep">got</span> <span class="{{ partial "verdict-class.html" $verdict }}">{{ . }}</span>{{ end }}
+  {{- with $verdict }} <span class="{{ partial "verdict-class.html" . }}">[{{ . }}]</span>{{ end }}
+</span>

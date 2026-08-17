@@ -1,0 +1,60 @@
+# Components removed, ordered, fitted or still needed.
+#
+# status values: removed | needed | ordered | fitted | tested | suspect
+#
+# Designators here are the ones legible on the board in the photographs. Anything
+# not readable is left blank rather than guessed.
+
+parts:
+  - ref: ""
+    part: "Real-time clock battery (original, leaked)"
+    status: "removed"
+    source: ""
+    notes: "Battery designator is on the silkscreen next to the footprint -- read it off the board and fill in."
+
+  - ref: ""
+    part: "RTC battery replacement -- decision pending"
+    status: "needed"
+    source: ""
+    notes: >
+      Common practice is not to refit a barrel battery at all. Decide between
+      leaving it out entirely and fitting a non-leaking modern alternative, and
+      write down the reasoning either way.
+
+  - ref: "ROM"
+    part: "Kickstart ROM (A500+, Kickstart 2.04)"
+    status: "needed"
+    source: ""
+    notes: >
+      Socket is empty. Machine cannot boot without it. Establish what the ROM
+      switcher daughterboard expects before buying, in case it changes what is
+      needed.
+
+  - ref: "U5"
+    part: "Gary (CSG 318072-01)"
+    # Links to content/reference/gary.md. The designator above is specific to this
+    # board revision; what the chip does is not, so it lives in the reference page.
+    chip: "gary"
+    status: "suspect"
+    source: ""
+    notes: "Removed from its socket for inspection. Legs heavily corroded. Clean and inspect before assuming it is dead -- or good."
+
+  - ref: "U5"
+    part: "48-pin DIP socket for Gary"
+    status: "needed"
+    source: ""
+    notes: >
+      Socket contacts are corroded. Even a cleaned socket may make intermittent
+      contact, so plan on replacing it rather than reusing it.
+
+  - ref: "U12"
+    part: "SN74LS244N buffer"
+    status: "suspect"
+    source: ""
+    notes: "Solder joints corroded. Test before replacing."
+
+  - ref: "U13"
+    part: "DM74LS373N latch"
+    status: "suspect"
+    source: ""
+    notes: "Solder joints corroded. Test before replacing."

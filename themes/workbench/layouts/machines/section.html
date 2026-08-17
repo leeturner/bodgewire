@@ -1,0 +1,40 @@
+{{ define "main" }}
+  <section class="wb-window">
+    {{ partial "window-titlebar.html" .Title }}
+
+    {{- with .Content }}
+      <div class="wb-window-body wb-prose">{{ . }}</div>
+    {{- end }}
+
+    <div class="wb-window-body wb-window-body-flush">
+      <div class="wb-table-scroll">
+        <table class="wb-table">
+          <thead>
+            <tr>
+              <th scope="col" class="wb-wrap">Machine</th>
+              <th scope="col">Revision</th>
+              <th scope="col">Status</th>
+              <th scope="col">Progress</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{- range .Pages }}
+              {{- $machine := false }}
+              {{- with .Params.dataKey }}
+                {{- with index hugo.Data.machines . }}{{ $machine = .machine }}{{ end }}
+              {{- end }}
+              <tr>
+                <td class="wb-wrap"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+                <td>{{ with $machine }}{{ or .revision "--" }}{{ else }}--{{ end }}</td>
+                <td>{{ with $machine }}{{ partial "status-badge.html" .status }}{{ end }}</td>
+                <td>{{ with $machine }}{{ with .progress }}{{ . }}%{{ else }}--{{ end }}{{ end }}</td>
+              </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {{ partial "window-sizing.html" }}
+  </section>
+{{ end }}

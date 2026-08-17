@@ -1,0 +1,50 @@
+{{- /* Renders an image resource as a Workbench-framed figure with responsive
+       WebP derivatives.
+
+       Takes a dict:
+         img     (required) an image page resource
+         alt     alt text
+         caption caption shown under the frame
+         sizes   the sizes attribute; defaults to full-width prose
+         class   extra classes on the <figure>
+
+       Derivatives are only generated at widths the original can actually supply,
+       so a small photo is never upscaled into a blurry "large" version. */ -}}
+
+{{- $img := .img }}
+{{- $alt := or .alt "" }}
+{{- $caption := or .caption "" }}
+{{- /* Prose fills the window, so an in-prose image is roughly the window body's
+       inner width: 62rem container, less page and window padding. Getting this
+       wrong makes the browser fetch an under-sized derivative and the board
+       photos come out soft. */ -}}
+{{- $sizes := or .sizes "(min-width: 1000px) 57rem, 100vw" }}
+{{- $class := or .class "" }}
+
+{{- $variants := slice }}
+{{- range slice 600 1000 1600 }}
+  {{- if le . $img.Width }}
+    {{- $variants = $variants | append ($img.Resize (printf "%dx webp q82" .)) }}
+  {{- end }}
+{{- end }}
+
+{{- /* Original narrower than the smallest breakpoint: convert without resizing
+       rather than emitting nothing. */ -}}
+{{- if not $variants }}
+  {{- $variants = slice ($img.Resize (printf "%dx webp q82" $img.Width)) }}
+{{- end }}
+
+{{- $largest := index $variants (sub (len $variants) 1) }}
+
+<figure class="wb-figure {{ $class }}">
+  <img
+    src="{{ $largest.RelPermalink }}"
+    {{ with $variants }}srcset="{{ range $i, $v := . }}{{ if $i }}, {{ end }}{{ $v.RelPermalink }} {{ $v.Width }}w{{ end }}"{{ end }}
+    sizes="{{ $sizes }}"
+    width="{{ $largest.Width }}"
+    height="{{ $largest.Height }}"
+    alt="{{ $alt }}"
+    loading="lazy"
+    decoding="async">
+  {{- with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

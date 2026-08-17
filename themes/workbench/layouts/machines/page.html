@@ -1,0 +1,290 @@
+{{ define "main" }}
+
+  {{/* The machine's structured record lives in data/machines/<dataKey>/, not in
+       front matter, so it can grow to hundreds of nets without the page file
+       becoming unreadable -- and so it stays exportable if it ever needs to
+       feed something other than this site. */}}
+  {{- $data := false }}
+  {{- with .Params.dataKey }}
+    {{- $data = index hugo.Data.machines . }}
+  {{- end }}
+  {{- $machine := false }}
+  {{- with $data }}{{ $machine = .machine }}{{ end }}
+
+  <article class="wb-window">
+    {{ partial "window-titlebar.html" .Title }}
+    <div class="wb-window-body">
+
+      {{- with $machine }}
+        <div class="wb-table-scroll">
+          <table class="wb-table">
+            <tbody>
+              {{- with .model }}<tr><th scope="row">Model</th><td>{{ . }}</td></tr>{{ end }}
+              {{- with .revision }}<tr><th scope="row">Board revision</th><td>{{ . }}</td></tr>{{ end }}
+              {{- with .serial }}<tr><th scope="row">Serial</th><td>{{ . }}</td></tr>{{ end }}
+              {{- with .kickstart }}<tr><th scope="row">Kickstart</th><td>{{ . }}</td></tr>{{ end }}
+              {{- with .acquired }}<tr><th scope="row">Acquired</th><td>{{ . }}</td></tr>{{ end }}
+              {{- with .condition }}<tr><th scope="row" >Condition</th><td class="wb-wrap">{{ . }}</td></tr>{{ end }}
+              <tr>
+                <th scope="row">Status</th>
+                <td>{{ partial "status-badge.html" .status }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {{- with .progress }}
+          <div class="wb-progress" style="margin-top: 1rem;">
+            <span>Progress</span>
+            <span class="wb-progress-track">
+              <span class="wb-progress-fill" style="width: {{ . }}%;"></span>
+            </span>
+            <span>{{ . }}%</span>
+          </div>
+        {{- end }}
+      {{- end }}
+
+      {{- with .Content }}
+        <div class="wb-prose" style="margin-top: 1.5rem;">{{ . }}</div>
+      {{- end }}
+
+      {{/* ---- Faults: symptom, hypotheses, and the tests that killed or
+             confirmed each one. This is the part worth getting right. ---- */}}
+      {{- with $data }}{{ with .faults }}{{ with .faults }}
+        {{- range . }}
+          <div class="wb-panel">
+            <span class="wb-panel-title">Fault</span>
+            <p style="margin-top: 0;">
+              <strong>{{ .symptom }}</strong>
+              {{ partial "status-badge.html" .status }}
+            </p>
+
+            {{- with .notes }}<p>{{ . }}</p>{{ end }}
+
+            {{- with .hypotheses }}
+              {{- range . }}
+                <p style="margin-bottom: 0.3rem;"><em>Hypothesis:</em> {{ .theory }}</p>
+                {{- with .tests }}
+                  <div class="wb-table-scroll">
+                    <table class="wb-table">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="wb-wrap">Test</th>
+                          <th scope="col" class="wb-wrap">Result</th>
+                          <th scope="col">Verdict</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {{- range . }}
+                          <tr>
+                            <td class="wb-wrap">{{ .test }}</td>
+                            <td class="wb-wrap">{{ or .result "not yet tested" }}</td>
+                            <td class="{{ partial "verdict-class.html" .verdict }}">{{ or .verdict "pending" }}</td>
+                          </tr>
+                        {{- end }}
+                      </tbody>
+                    </table>
+                  </div>
+                {{- end }}
+              {{- end }}
+            {{- end }}
+
+            {{- with .resolution }}<p><strong>Resolution:</strong> {{ . }}</p>{{ end }}
+          </div>
+        {{- end }}
+      {{ end }}{{ end }}{{ end }}
+
+      {{/* ---- Measurements ---- */}}
+      {{- with $data }}{{ with .measurements }}{{ with .readings }}
+        <div class="wb-panel">
+          <span class="wb-panel-title">Measurements</span>
+          <div class="wb-table-scroll">
+            <table class="wb-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="wb-wrap">Point</th>
+                  <th scope="col">Expected</th>
+                  <th scope="col">Measured</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Date</th>
+                  <th scope="col" class="wb-wrap">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{- range . }}
+                  <tr>
+                    <td class="wb-wrap">{{ .point }}</td>
+                    <td>{{ or .expected "--" }}</td>
+                    <td>{{ or .measured "--" }}</td>
+                    <td class="{{ partial "verdict-class.html" .verdict }}">{{ or .verdict "pending" }}</td>
+                    <td>{{ or .date "--" }}</td>
+                    <td class="wb-wrap">{{ or .notes "" }}</td>
+                  </tr>
+                {{- end }}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {{ end }}{{ end }}{{ end }}
+
+      {{/* ---- Nets: continuity map of the damaged area ---- */}}
+      {{- with $data }}{{ with .nets }}{{ with .nets }}
+        <div class="wb-panel">
+          <span class="wb-panel-title">Nets</span>
+          <div class="wb-table-scroll">
+            <table class="wb-table">
+              <thead>
+                <tr>
+                  <th scope="col">Net</th>
+                  <th scope="col">From</th>
+                  <th scope="col">To</th>
+                  <th scope="col">Continuity</th>
+                  <th scope="col" class="wb-wrap">Action</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{- range . }}
+                  <tr>
+                    <td>{{ .net }}</td>
+                    <td>{{ or .from "--" }}</td>
+                    <td>{{ or .to "--" }}</td>
+                    <td class="{{ partial "verdict-class.html" .continuity }}">{{ or .continuity "untested" }}</td>
+                    <td class="wb-wrap">{{ or .action "" }}</td>
+                    <td>
+                      {{- if .verified }}{{ or .source "verified" }}
+                      {{- else }}<span class="wb-warn">unverified</span>{{ end }}
+                    </td>
+                  </tr>
+                {{- end }}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {{ end }}{{ end }}{{ end }}
+
+      {{/* ---- Repairs ---- */}}
+      {{- with $data }}{{ with .repairs }}{{ with .repairs }}
+        <div class="wb-panel">
+          <span class="wb-panel-title">Repairs</span>
+          <div class="wb-table-scroll">
+            <table class="wb-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col" class="wb-wrap">Repair</th>
+                  <th scope="col">Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{- range . }}
+                  <tr>
+                    <td>{{ or .date "--" }}</td>
+                    <td class="wb-wrap">{{ .description }}</td>
+                    <td class="{{ partial "verdict-class.html" .outcome }}">{{ or .outcome "pending" }}</td>
+                  </tr>
+                {{- end }}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {{ end }}{{ end }}{{ end }}
+
+      {{/* ---- Parts ---- */}}
+      {{- with $data }}{{ with .parts }}{{ with .parts }}
+        <div class="wb-panel">
+          <span class="wb-panel-title">Parts</span>
+          <div class="wb-table-scroll">
+            <table class="wb-table">
+              <thead>
+                <tr>
+                  <th scope="col">Ref</th>
+                  <th scope="col" class="wb-wrap">Part</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="wb-wrap">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{- range . }}
+                  {{- /* An optional `chip:` key links a part through to its
+                         reference page. If the key is set but no page exists yet,
+                         the name renders with a "?" rather than silently losing
+                         the link -- same convention as unverified resources. */ -}}
+                  {{- $part := . }}
+                  {{- $refPage := false }}
+                  {{- with .chip }}
+                    {{- $refPage = site.GetPage (printf "/reference/%s" .) }}
+                  {{- end }}
+                  <tr>
+                    <td>{{ or $part.ref "--" }}</td>
+                    <td class="wb-wrap">
+                      {{- with $refPage }}
+                        <a href="{{ .RelPermalink }}">{{ $part.part }}</a>
+                      {{- else }}
+                        {{ $part.part }}
+                        {{- if $part.chip }}
+                          <span class="wb-warn" title="No reference page for this chip yet">?</span>
+                        {{- end }}
+                      {{- end }}
+                    </td>
+                    <td class="{{ partial "verdict-class.html" $part.status }}">{{ or $part.status "--" }}</td>
+                    <td class="wb-wrap">{{ or $part.source "" }}</td>
+                  </tr>
+                {{- end }}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {{ end }}{{ end }}{{ end }}
+
+    </div>
+    {{ partial "window-sizing.html" }}
+  </article>
+
+  {{/* ---- Curated photographs.
+
+         Deliberately a small selected set, not a gallery of everything: the
+         machine page shows current state, while the full photographic record
+         lives with the log entry that describes when each shot was taken.
+
+         Images are referenced in place rather than copied, via `photos` in front
+         matter:
+
+           photos:
+             - page: "/log/2026-08-17-out-of-the-cupboard"   # omit for this bundle
+               src: "board-overview.jpg"
+               alt: "..."
+               caption: "..."
+         ---- */}}
+  {{- with .Params.photos }}
+    <section class="wb-window">
+      {{ partial "window-titlebar.html" "Photographs" }}
+      <div class="wb-window-body">
+        {{ partial "photo-gallery.html" (dict "photos" . "page" $) }}
+      </div>
+      {{ partial "window-sizing.html" }}
+    </section>
+  {{- end }}
+
+  {{/* ---- This machine's log entries. Log entries reference a machine by its
+         dataKey, which is also its URL slug. ---- */}}
+  {{- with where (where site.RegularPages "Section" "log") "Params.machine" .Params.dataKey }}
+    <section class="wb-window">
+      {{ partial "window-titlebar.html" "Log entries" }}
+      <div class="wb-window-body">
+        <ul class="wb-leader-list">
+          {{- range . }}
+            <li class="wb-leader">
+              <span class="wb-leader-date">{{ .Date.Format "02-Jan-2006" }}</span>
+              <span class="wb-leader-text"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+              <span class="wb-leader-fill" aria-hidden="true"></span>
+              <span class="wb-leader-status">{{ partial "verdict-badge.html" .Params.outcome }}</span>
+            </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{ partial "window-sizing.html" }}
+    </section>
+  {{- end }}
+
+{{ end }}

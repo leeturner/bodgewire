@@ -1,0 +1,66 @@
+# Channels worth watching.
+#
+# URLs supplied first-hand are marked verified. The older entries below were added
+# from memory with no URL rather than a guessed one -- fill those in as you go.
+
+title: "YouTube"
+order: 30
+blurb: >
+  The channels that make this hobby learnable. Watching a repair narrated by
+  someone competent is, so far, the single most useful way I have found to pick up
+  technique.
+
+items:
+  - name: "CRG"
+    url: "https://www.youtube.com/@CRG"
+    description: "Runs the retro restoration Discord I'm a member of, where the advice on this A500+ has come from."
+    tags: ["repair", "discord", "community"]
+    verified: true
+
+  - name: "Chris Edwards Restoration"
+    url: "https://www.youtube.com/@ChrisEdwardsRestoration"
+    description: "Restoration work on Commodore and other retro machines."
+    tags: ["restoration", "commodore"]
+    verified: true
+
+  - name: "More Fun Making It"
+    url: "https://www.youtube.com/@MoreFunRetro"
+    description: ""
+    tags: ["retro"]
+    verified: true
+
+  - name: "DavePoo2"
+    url: "https://www.youtube.com/@DavePoo2"
+    description: ""
+    tags: ["retro"]
+    verified: true
+
+  - name: "Adrian's Digital Basement"
+    url: ""
+    description: "Board-level repair explained as it happens, across a wide range of 8- and 16-bit machines. Unusually good at saying why, not just what."
+    tags: ["repair", "diagnostics"]
+    verified: false
+
+  - name: "Noel's Retro Lab"
+    url: ""
+    description: "Deep repairs and restorations, heavy on measurement and reasoning."
+    tags: ["repair", "amiga"]
+    verified: false
+
+  - name: "RMC - The Cave"
+    url: ""
+    description: "Restoration and retro computing history, with a museum attached."
+    tags: ["restoration", "history"]
+    verified: false
+
+  - name: "Retro Recipes"
+    url: ""
+    description: "Amiga-heavy projects, upgrades and repairs."
+    tags: ["amiga", "upgrades"]
+    verified: false
+
+  - name: "Jan Beta"
+    url: ""
+    description: "Recapping, cleaning and repair work, calmly explained."
+    tags: ["recapping", "repair"]
+    verified: false

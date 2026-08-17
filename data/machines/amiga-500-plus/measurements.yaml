@@ -1,0 +1,28 @@
+# Every reading taken, with what was expected and what was actually seen.
+#
+# The three PSU rails below are the rails an A500 supply provides. The connector
+# pinout is deliberately NOT recorded here yet -- look it up in documentation and
+# add it, rather than trusting a remembered pin number. Probing the wrong pin is
+# how a diagnostic session becomes a repair job.
+
+readings:
+  - point: "PSU +5V rail (out of circuit, no load)"
+    expected: "5.00V"
+    measured: ""
+    verdict: ""
+    date: ""
+    notes: "Confirm connector pinout from documentation before probing."
+
+  - point: "PSU +12V rail (out of circuit, no load)"
+    expected: "12.00V"
+    measured: ""
+    verdict: ""
+    date: ""
+    notes: ""
+
+  - point: "PSU -12V rail (out of circuit, no load)"
+    expected: "-12.00V"
+    measured: ""
+    verdict: ""
+    date: ""
+    notes: ""

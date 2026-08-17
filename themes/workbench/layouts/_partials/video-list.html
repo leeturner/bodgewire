@@ -1,0 +1,59 @@
+{{- /* A list of videos watched (or queued) for a log entry.
+
+       Takes a dict:
+         videos (required) list of {title, channel, url, published, status, note}
+         showSource   if true, add a column linking back to the log entry
+                      (used by the aggregate page)
+
+       Deliberately links rather than embeds. A YouTube iframe would make this site
+       a delivery vehicle for third-party tracking, would visually dominate the
+       board photographs that are the actual content, and rots into a dead black
+       rectangle. A recorded title and channel still tells you what it was. */ -}}
+
+{{- $showSource := .showSource | default false }}
+
+{{- with .videos }}
+  <div class="wb-table-scroll">
+    <table class="wb-table">
+      <thead>
+        <tr>
+          {{- if $showSource }}<th scope="col">Log entry</th>{{ end }}
+          <th scope="col" class="wb-wrap">Title</th>
+          <th scope="col">Channel</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="wb-wrap">What it gave me</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range . }}
+          {{- $video := . }}
+          <tr>
+            {{- if $showSource }}
+              <td>
+                {{- with $video.source }}
+                  <a href="{{ .RelPermalink }}">{{ .Date.Format "2006-01-02" }}</a>
+                {{- end }}
+              </td>
+            {{- end }}
+            <td class="wb-wrap">
+              {{- with $video.url }}
+                <a href="{{ . }}" rel="noopener external">{{ $video.title }}</a>
+              {{- else }}
+                {{ $video.title }}
+              {{- end }}
+            </td>
+            <td>{{ or $video.channel "--" }}</td>
+            <td>
+              {{- if eq (or $video.status "") "watched" }}
+                <span class="wb-badge wb-badge--ok">watched</span>
+              {{- else }}
+                <span class="wb-badge wb-badge--unknown">queued</span>
+              {{- end }}
+            </td>
+            <td class="wb-wrap">{{ or $video.note "" }}</td>
+          </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+{{- end }}

@@ -1,0 +1,40 @@
+{{ define "main" }}
+  <section class="wb-window">
+    {{ partial "window-titlebar.html" .Title }}
+
+    {{- with .Content }}
+      <div class="wb-window-body wb-prose">{{ . }}</div>
+    {{- end }}
+
+    <div class="wb-window-body wb-window-body-flush">
+      <div class="wb-table-scroll">
+        <table class="wb-table">
+          <thead>
+            <tr>
+              <th scope="col" class="wb-wrap">Chip</th>
+              <th scope="col" class="wb-wrap">Part numbers</th>
+              <th scope="col">Written up</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{- range .Pages }}
+              <tr>
+                <td class="wb-wrap"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+                <td class="wb-wrap">{{ with .Params.partNumbers }}{{ delimit . ", " }}{{ else }}--{{ end }}</td>
+                <td>
+                  {{- if .Params.stub }}
+                    <span class="wb-badge wb-badge--unknown">stub</span>
+                  {{- else }}
+                    <span class="wb-badge wb-badge--ok">yes</span>
+                  {{- end }}
+                </td>
+              </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {{ partial "window-sizing.html" }}
+  </section>
+{{ end }}

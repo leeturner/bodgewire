@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+bodgewire.iml
+public
+resources/_gen
+.hugo_build.lock

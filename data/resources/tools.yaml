@@ -1,0 +1,37 @@
+# Software and hardware tools for diagnosing and repairing these machines.
+#
+# `verified: false` renders a "?" next to the name. Tick entries over to true as
+# you actually visit the link and confirm it is what you think it is -- these
+# were added from memory and have not been checked.
+
+title: "Tools"
+order: 10
+blurb: >
+  Diagnostic and repair tools. The software ones here are worth studying as much
+  as using: several started as one person's side project and became the thing the
+  whole community relies on.
+
+items:
+  - name: "AmigaPCB"
+    url: "https://www.amigapcb.org/"
+    description: "Interactive Amiga motherboard viewer -- click components and traces to see how the board is wired."
+    tags: ["board layout", "reference"]
+    verified: true
+
+  - name: "Amiga Test Kit"
+    url: "https://github.com/keirf/Amiga-Test-Kit"
+    description: "Bootable hardware test suite -- memory, CIA, floppy, keyboard, joystick ports."
+    tags: ["diagnostics", "open source"]
+    verified: false
+
+  - name: "DiagROM"
+    url: ""
+    description: "Diagnostic ROM that runs when the machine is too broken to boot anything else. Widely regarded as essential for exactly this kind of repair."
+    tags: ["diagnostics", "rom"]
+    verified: false
+
+  - name: "Greaseweazle"
+    url: "https://github.com/keirf/greaseweazle"
+    description: "USB tool for reading and writing floppy disks at flux level, including Amiga formats."
+    tags: ["floppy", "imaging", "open source"]
+    verified: false

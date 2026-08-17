@@ -1,0 +1,22 @@
+{{- /* A system requester, used as a callout for warnings and lessons learned.
+
+       {{< requester title="Operator Error" button="Continue" >}}
+       Do not power on a board with corrosion still on it.
+       {{< /requester >}}
+
+       The chrome and the "Continue" button already carry the AmigaOS reference
+       (the original alert read "Software Failure. Press left mouse button to
+       continue."), so the title should describe the actual problem rather than
+       reach for the canonical wording. "Software Failure" above a hardware fault
+       just confuses the reader.
+*/ -}}
+<aside class="wb-requester">
+  <div class="wb-requester-body">
+    {{- with .Get "title" }}<p class="wb-requester-title">{{ . }}</p>{{ end }}
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+  <div class="wb-requester-buttons">
+    <span class="wb-button">{{ .Get "button" | default "Continue" }}</span>
+    {{- with .Get "button2" }}<span class="wb-button">{{ . }}</span>{{ end }}
+  </div>
+</aside>

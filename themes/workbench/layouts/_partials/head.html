@@ -1,0 +1,33 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  <title>{{ $title }}</title>
+
+  {{- $description := or .Description .Summary site.Params.description }}
+  <meta name="description" content="{{ $description | plainify | truncate 180 }}">
+
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description | plainify | truncate 180 }}">
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary">
+
+  {{- with resources.Get "css/workbench.css" }}
+    {{- $css := . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- end }}
+
+  {{- with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+  {{- end }}
+
+  {{- /* Machine pages also publish their record as JSON. Advertise it so it is
+         discoverable rather than something you have to know about. */ -}}
+  {{- with .OutputFormats.Get "json" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Title }} (JSON)">
+  {{- end }}
+
+  <link rel="canonical" href="{{ .Permalink }}">
+</head>

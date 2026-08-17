@@ -1,0 +1,25 @@
+# The continuity map of the damaged area: one row per net tested.
+#
+# This is the file that turns "the board is a bit of a mess" into something
+# actionable, and the one where invented data would be actively harmful. Every
+# row must come from a schematic or from a probe on the actual board.
+#
+# `verified: false` renders the source column as an amber "unverified", so
+# anything not yet traced to a real source is visibly flagged on the page.
+#
+# Fields:
+#   net        - net name from the schematic
+#   from / to  - the two points probed (component designator + pin)
+#   continuity - continuity | no continuity | short | untested
+#   action     - what was or needs to be done about it
+#   source     - where the expected connection came from (schematic, AmigaPCB, ...)
+#   verified   - has that source actually been consulted
+
+nets:
+  - net: "EXAMPLE -- delete this row once real data exists"
+    from: ""
+    to: ""
+    continuity: "untested"
+    action: "Placeholder demonstrating the table format."
+    source: ""
+    verified: false

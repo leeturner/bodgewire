@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <article class="wb-window">
+    {{ partial "window-titlebar.html" .Title }}
+    <div class="wb-window-body wb-prose">
+      {{ .Content }}
+    </div>
+    {{ partial "window-sizing.html" }}
+  </article>
+{{ end }}

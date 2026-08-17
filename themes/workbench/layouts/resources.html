@@ -1,0 +1,83 @@
+{{ define "main" }}
+
+  {{/* Resources are Hugo data files, one per category, in data/resources/.
+       Adding a category means adding a file -- nothing in this template needs
+       to change. Categories are flattened into a slice first so they can be
+       sorted by their own `order` field, which `sort` cannot do on a map of
+       maps directly. */}}
+  {{- $categories := slice }}
+  {{- range $key, $cat := hugo.Data.resources }}
+    {{- $categories = $categories | append (dict
+        "key"   $key
+        "title" (or $cat.title $key)
+        "blurb" $cat.blurb
+        "order" (or $cat.order 99)
+        "items" $cat.items
+    ) }}
+  {{- end }}
+  {{- $categories = sort $categories "order" }}
+
+  <article class="wb-window">
+    {{ partial "window-titlebar.html" .Title }}
+    <div class="wb-window-body">
+
+      {{- with .Content }}<div class="wb-prose">{{ . }}</div>{{ end }}
+
+      {{/* Jump list, so the page stays usable once it is long. */}}
+      {{- with $categories }}
+        <ul class="wb-leader-list">
+          {{- range . }}
+            <li class="wb-leader">
+              <span class="wb-leader-text"><a href="#{{ .key }}">{{ .title }}</a></span>
+              <span class="wb-leader-fill" aria-hidden="true"></span>
+              <span class="wb-leader-status">{{ len .items }}</span>
+            </li>
+          {{- end }}
+        </ul>
+      {{- end }}
+
+      {{- range $categories }}
+        <div class="wb-panel" id="{{ .key }}">
+          <span class="wb-panel-title">{{ .title }}</span>
+
+          {{- with .blurb }}<p style="margin-top: 0;">{{ . }}</p>{{ end }}
+
+          {{- with .items }}
+            <div class="wb-table-scroll">
+              <table class="wb-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="wb-wrap">Name</th>
+                    <th scope="col" class="wb-wrap">What it is</th>
+                    <th scope="col">Tags</th>
+                    <th scope="col">Link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{- range . }}
+                    <tr>
+                      <td class="wb-wrap">
+                        {{ .name }}
+                        {{- if not .verified }} <span class="wb-warn" title="URL not yet checked">?</span>{{ end }}
+                      </td>
+                      <td class="wb-wrap">{{ or .description "" }}</td>
+                      <td>{{ with .tags }}{{ delimit . ", " }}{{ end }}</td>
+                      <td>
+                        {{- with .url }}
+                          <a href="{{ . }}" rel="noopener external">{{ replaceRE `^https?://(www\.)?` "" . | strings.TrimSuffix "/" }}</a>
+                        {{- end }}
+                      </td>
+                    </tr>
+                  {{- end }}
+                </tbody>
+              </table>
+            </div>
+          {{- end }}
+        </div>
+      {{- end }}
+
+    </div>
+    {{ partial "window-sizing.html" }}
+  </article>
+
+{{ end }}

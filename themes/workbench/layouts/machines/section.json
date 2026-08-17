@@ -1,0 +1,24 @@
+{{- /* Index of every machine, with a link to each machine's full JSON record.
+       The entry point for anything consuming this site's data. */ -}}
+{{- $machines := slice }}
+{{- range .Pages }}
+  {{- $m := dict }}
+  {{- with .Params.dataKey }}
+    {{- with index hugo.Data.machines . }}{{ $m = or .machine dict }}{{ end }}
+  {{- end }}
+
+  {{- $jsonURL := "" }}
+  {{- with .OutputFormats.Get "json" }}{{ $jsonURL = .Permalink }}{{ end }}
+
+  {{- $machines = $machines | append (dict
+      "id"       (or .Params.dataKey "")
+      "title"    .Title
+      "model"    (or $m.model "")
+      "revision" (or $m.revision "")
+      "status"   (or $m.status "")
+      "progress" (or $m.progress 0)
+      "url"      .Permalink
+      "json"     $jsonURL
+  ) }}
+{{- end }}
+{{- dict "schemaVersion" "machines/v1" "count" (len $machines) "machines" $machines | jsonify (dict "indent" "  ") }}

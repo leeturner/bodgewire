@@ -1,0 +1,44 @@
+{{- /* A grid of photos referenced from elsewhere on the site, so an image lives
+       in exactly one bundle and is never copied.
+
+       Takes a dict:
+         photos  (required) a list of {page, src, alt, caption}; omit `page` to
+                 look the image up in the calling page's own bundle
+         page    (required) the calling page, for own-bundle lookups
+         sizes   sizes attribute override
+
+       Used by both machine pages and chip reference pages. A missing page or
+       image fails the build rather than rendering a gap. */ -}}
+
+{{- $ctx := .page }}
+{{- $sizes := or .sizes "(min-width: 700px) 20rem, 100vw" }}
+
+{{- with .photos }}
+  <div class="wb-gallery">
+    {{- range . }}
+      {{- $photo := . }}
+      {{- $img := false }}
+
+      {{- if $photo.page }}
+        {{- with site.GetPage $photo.page }}
+          {{- $img = .Resources.GetMatch $photo.src }}
+        {{- else }}
+          {{- errorf "photo gallery: page %q not found" $photo.page }}
+        {{- end }}
+      {{- else }}
+        {{- $img = $ctx.Resources.GetMatch $photo.src }}
+      {{- end }}
+
+      {{- with $img }}
+        {{- partial "photo-figure.html" (dict
+            "img"     .
+            "alt"     $photo.alt
+            "caption" $photo.caption
+            "sizes"   $sizes
+        ) }}
+      {{- else }}
+        {{- errorf "photo gallery: %q not found in %s" $photo.src (or $photo.page "the calling page's own bundle") }}
+      {{- end }}
+    {{- end }}
+  </div>
+{{- end }}

@@ -1,0 +1,64 @@
+# Bodge Wire -- restoration logs for dead computers.
+#
+# The workbench theme lives in themes/workbench/ in this repo rather than as a
+# submodule, because it was written for this site. It is self-contained, so if it
+# ever becomes worth publishing it can be moved to its own repo and added back as
+# a submodule without touching anything here except .gitmodules.
+
+baseURL = "https://bodgewire.dev/"
+locale = "en-gb"
+title = "Bodge Wire"
+theme = "workbench"
+
+# Set to true once the repo has at least one commit -- Hugo reads .Lastmod from
+# the git log, and fails on a repo with no history.
+enableGitInfo = false
+
+# The restoration log is the point of the site, so the machine and log sections
+# both need real dates in the URLs and feeds.
+[pagination]
+  pagerSize = 20
+
+[params]
+  author = "Lee Turner"
+  description = "A software engineer learns to repair 40-year-old computers. Restoration logs, measurements and dead ends."
+  # Shown in the Workbench screen bar, top right. Purely decorative.
+  chipRam = "1,024K"
+  fastRam = "0K"
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark.renderer]
+    # Needed for the occasional raw <table> or annotated board photo in prose.
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+
+[menus]
+  [[menus.main]]
+    name = "Machines"
+    pageRef = "/machines"
+    weight = 10
+  [[menus.main]]
+    name = "Log"
+    pageRef = "/log"
+    weight = 20
+  [[menus.main]]
+    name = "Reference"
+    pageRef = "/reference"
+    weight = 30
+  [[menus.main]]
+    name = "Watched"
+    pageRef = "/watched"
+    weight = 40
+  [[menus.main]]
+    name = "Resources"
+    pageRef = "/resources"
+    weight = 50
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 60

@@ -1,0 +1,15 @@
+{{- /* Maps a test or measurement verdict to a colour class. Returns the class
+       name only, so callers can drop it into any element.
+
+       Unrecognised verdicts fall back to wb-unknown -- grey, visibly not a
+       pass. Nothing on this site should be able to look "OK" by accident. */ -}}
+{{- $key := lower (. | default "") -}}
+{{- if in (slice "ok" "pass" "good" "in spec" "continuity" "closed") $key -}}
+wb-ok
+{{- else if in (slice "low" "high" "warn" "marginal" "suspect" "out of spec") $key -}}
+wb-warn
+{{- else if in (slice "bad" "fail" "dead" "open" "short" "no continuity") $key -}}
+wb-bad
+{{- else -}}
+wb-unknown
+{{- end -}}
