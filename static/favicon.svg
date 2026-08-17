@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" role="img" aria-label="Bodge Wire">
+  <!-- The AmigaOS depth gadget: a white square containing a smaller one, on the
+       same blue as the window title bars. Square-cornered and hard-edged on
+       purpose; nothing about Workbench was rounded, and an antialiased icon would
+       be anachronistic.
+
+       Built from axis-aligned filled rectangles rather than strokes so the shape is
+       pixel-identical to the rasterised .ico and apple-touch-icon.png, which are
+       drawn natively at each size rather than downscaled.
+
+       Colours are the theme's wb-blue, wb-ink and wb-white. Note that XML comments
+       may not contain a double hyphen, so CSS custom property names cannot be
+       written here with their leading dashes. -->
+  <rect width="32" height="32" fill="#3b67a2"/>
+  <path fill="#020202" d="M0 0h32v2H0zM0 30h32v2H0zM0 0h2v32H0zM30 0h2v32h-2z"/>
+  <rect x="8"  y="8"  width="16" height="16" fill="#ffffff"/>
+  <rect x="10" y="10" width="12" height="12" fill="#3b67a2"/>
+  <rect x="14" y="14" width="4"  height="4"  fill="#ffffff"/>
+</svg>

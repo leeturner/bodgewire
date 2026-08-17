@@ -47,4 +47,13 @@
   {{- end }}
 
   <link rel="canonical" href="{{ .Permalink }}">
+
+  {{- /* Icons live in the site's static/, not the theme's: the mark is site
+         identity rather than theme chrome. .ico carries 16px and 32px frames for
+         browsers that want a raster, the SVG covers everything modern, and Safari
+         needs the 180px PNG. */ -}}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <meta name="theme-color" content="#3b67a2">
 </head>
