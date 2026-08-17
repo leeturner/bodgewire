@@ -173,7 +173,7 @@ code { font-size: 0.9em; }
    -------------------------------------------------------------------------- */
 
 .wb-main {
-  max-width: 62rem;
+  max-width: 68rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 0;
 }
@@ -617,7 +617,7 @@ code { font-size: 0.9em; }
    -------------------------------------------------------------------------- */
 
 .wb-footer {
-  max-width: 62rem;
+  max-width: 68rem;
   margin: 2.5rem auto 0;
   padding: 0 1rem;
   color: var(--wb-grey-light);

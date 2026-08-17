@@ -45,28 +45,30 @@
           {{- with .items }}
             <div class="wb-table-scroll">
               <table class="wb-table">
+                {{- /* The name carries the link rather than a separate URL column:
+                       a stripped URL was the widest thing in the table and added
+                       nothing the href does not already say. */ -}}
                 <thead>
                   <tr>
                     <th scope="col" class="wb-wrap">Name</th>
                     <th scope="col" class="wb-wrap">What it is</th>
-                    <th scope="col">Tags</th>
-                    <th scope="col">Link</th>
+                    <th scope="col" class="wb-wrap">Tags</th>
                   </tr>
                 </thead>
                 <tbody>
                   {{- range . }}
+                    {{- $item := . }}
                     <tr>
                       <td class="wb-wrap">
-                        {{ .name }}
-                        {{- if not .verified }} <span class="wb-warn" title="URL not yet checked">?</span>{{ end }}
-                      </td>
-                      <td class="wb-wrap">{{ or .description "" }}</td>
-                      <td>{{ with .tags }}{{ delimit . ", " }}{{ end }}</td>
-                      <td>
-                        {{- with .url }}
-                          <a href="{{ . }}" rel="noopener external">{{ replaceRE `^https?://(www\.)?` "" . | strings.TrimSuffix "/" }}</a>
+                        {{- with $item.url }}
+                          <a href="{{ . }}" rel="noopener external">{{ $item.name }}</a>
+                        {{- else }}
+                          {{ $item.name }}
                         {{- end }}
+                        {{- if not $item.verified }} <span class="wb-warn" title="URL not yet checked">?</span>{{ end }}
                       </td>
+                      <td class="wb-wrap">{{ or $item.description "" }}</td>
+                      <td class="wb-wrap">{{ with $item.tags }}{{ delimit . ", " }}{{ end }}</td>
                     </tr>
                   {{- end }}
                 </tbody>

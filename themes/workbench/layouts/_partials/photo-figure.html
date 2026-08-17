@@ -15,10 +15,10 @@
 {{- $alt := or .alt "" }}
 {{- $caption := or .caption "" }}
 {{- /* Prose fills the window, so an in-prose image is roughly the window body's
-       inner width: 62rem container, less page and window padding. Getting this
+       inner width: 68rem container, less page and window padding. Getting this
        wrong makes the browser fetch an under-sized derivative and the board
        photos come out soft. */ -}}
-{{- $sizes := or .sizes "(min-width: 1000px) 57rem, 100vw" }}
+{{- $sizes := or .sizes "(min-width: 1120px) 63rem, 100vw" }}
 {{- $class := or .class "" }}
 
 {{- $variants := slice }}
