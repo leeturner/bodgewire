@@ -10,9 +10,8 @@ locale = "en-gb"
 title = "Bodge Wire"
 theme = "workbench"
 
-# Set to true once the repo has at least one commit -- Hugo reads .Lastmod from
-# the git log, and fails on a repo with no history.
-enableGitInfo = false
+# Hugo reads .Lastmod from the git log, so this needs commit history to work.
+enableGitInfo = true
 
 # The restoration log is the point of the site, so the machine and log sections
 # both need real dates in the URLs and feeds.
