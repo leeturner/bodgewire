@@ -5,6 +5,9 @@ draft: false
 machine: "amiga-500-plus"
 outcome: "pending"
 tags: ["battery damage", "cleaning", "getting started", "kickstart rom"]
+# Social card image. Without this, bundle order picks alphabetically and a macro
+# close-up ends up as the link preview; the whole board reads better at 1200x630.
+socialImage: "full-motherboard.jpeg"
 # What I watched around this entry. `note` is what it gave me -- fill it in after
 # watching, not before. status: watched | queued
 videos:

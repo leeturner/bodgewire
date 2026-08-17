@@ -12,7 +12,24 @@
   <meta property="og:description" content="{{ $description | plainify | truncate 180 }}">
   <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:site_name" content="{{ site.Title }}">
+
+  {{- /* Social card. JPEG rather than WebP: WebP support across link-preview
+         scrapers is still patchy, and this is the one image on the site whose
+         audience is other people's software. Cropped 1200x630 with a smart anchor,
+         which matters because the board photographs are a mix of landscape and
+         portrait. */ -}}
+  {{- with partial "og-image.html" . }}
+    {{- $card := .Fill "1200x630 smart jpg q85" }}
+    <meta property="og:image" content="{{ $card.Permalink }}">
+    <meta property="og:image:width" content="{{ $card.Width }}">
+    <meta property="og:image:height" content="{{ $card.Height }}">
+    <meta property="og:image:alt" content="{{ $.Title }} — {{ site.Title }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $card.Permalink }}">
+  {{- else }}
+    <meta name="twitter:card" content="summary">
+  {{- end }}
 
   {{- with resources.Get "css/workbench.css" }}
     {{- $css := . | minify | fingerprint }}

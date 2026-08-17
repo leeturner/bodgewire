@@ -1,0 +1,46 @@
+{{- /* Resolves the social card image for a page, returning an image resource or
+       nothing. Precedence:
+
+         1. `socialImage` in the page's front matter -- a filename in the page's own
+            bundle. Use when the image that reads best cropped to 1200x630 is not
+            the one bundle order happens to pick.
+         2. The first entry in the page's own `photos` front matter -- so machine
+            and chip pages advertise the photo they already feature.
+         3. The first image in the page's own bundle. This is alphabetical by
+            filename and therefore arbitrary -- override with (1) if it matters.
+         4. The site-wide fallback in [params.socialImage].
+
+       Never copies an image: every route resolves to a resource that already lives
+       in some bundle, exactly like the on-page galleries.
+
+       This partial uses `return`, so it must emit no output -- hence the tight
+       whitespace trimming on every action. */ -}}
+{{- $img := false -}}
+{{- with .Params.socialImage -}}
+  {{- $img = $.Resources.GetMatch . -}}
+{{- end -}}
+{{- if not $img -}}
+{{- with .Params.photos -}}
+  {{- $photo := index . 0 -}}
+  {{- if $photo.page -}}
+    {{- with site.GetPage $photo.page -}}
+      {{- $img = .Resources.GetMatch $photo.src -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $img = $.Resources.GetMatch $photo.src -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- with .Resources.ByType "image" -}}
+    {{- $img = index . 0 -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- with site.Params.socialImage -}}
+    {{- with site.GetPage .page -}}
+      {{- $img = .Resources.GetMatch site.Params.socialImage.src -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

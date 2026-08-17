@@ -25,6 +25,12 @@ enableGitInfo = true
   chipRam = "1,024K"
   fastRam = "0K"
 
+  # Fallback social card image, for pages with no photo of their own. Points at an
+  # image in an existing bundle rather than a copy -- see _partials/og-image.html.
+  [params.socialImage]
+    page = "/log/2026-08-17-out-of-the-cupboard"
+    src = "full-motherboard.jpeg"
+
 [taxonomies]
   tag = "tags"
 
