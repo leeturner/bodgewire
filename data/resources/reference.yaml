@@ -18,6 +18,18 @@ items:
     tags: ["database", "hardware"]
     verified: false
 
+  - name: "TAWS -- The Amiga Workbench Simulation"
+    url: "https://www.taws.ch/WB.html"
+    description: "Michael Rupp's browser-based Workbench recreation, with presets from OS 1.0 to 4.1 including the 2.0 an A500+ shipped with. This site's theme greys were sampled from its OS 2.0 render. A recreation rather than the hardware, so a cross-check and not a specification -- its active title bar is a gradient, which real Workbench 2.x was not. Takes donations."
+    tags: ["workbench", "ui", "simulator", "donations"]
+    verified: true
+
+  - name: "Amiga User Interface Style Guide (1991)"
+    url: "https://archive.org/details/amiga-user-interface-style-guide"
+    description: "Commodore-Amiga's own specification for how Workbench 2.0 applications should look and behave: gadget types and states, the upper-left light source rule for 3D bevels, window conventions. The source this site's theme takes its bevel and gadget rules from."
+    tags: ["documentation", "workbench", "ui", "primary source"]
+    verified: true
+
   - name: "Amiga Hardware Reference Manual"
     url: ""
     description: "Commodore's own documentation of the custom chips and how the hardware fits together. Written for developers, but the chip descriptions are useful when diagnosing."

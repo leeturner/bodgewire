@@ -7,9 +7,18 @@ icons, blocky progress bars and system requesters. There are no bitmap assets, n
 webfonts and no AmigaOS assets of any kind in this theme, so it carries no
 licensing baggage and nothing extra to download.
 
-The palette is *flavoured* like Kickstart 2.04 / Workbench 2.x rather than the
-blue-and-orange of Workbench 1.3, and is not pixel-exact. Everything is a CSS
-custom property at the top of `assets/css/workbench.css`, so it is easy to retune.
+The bevel and gadget rules come from the [Amiga User Interface Style Guide]
+(https://archive.org/details/amiga-user-interface-style-guide) (Commodore-Amiga
+Inc., 1991), which specifies that light comes from the upper left with shadows cast
+to the lower right — raised surfaces take light edges top and left, recessed ones
+reverse it — and documents the close, zoom, depth and sizing gadget set.
+
+The palette is **not** sourced. That style guide specifies no standard Workbench
+palette (the only one it prints is a grey-scale A2024 sample whose values are
+luminances, not colours), so the colours here are *flavoured* like Kickstart 2.04 /
+Workbench 2.x rather than the blue-and-orange of Workbench 1.3, and are not
+pixel-exact. Everything is a CSS custom property at the top of
+`assets/css/workbench.css`, so it is easy to retune if a better source turns up.
 
 Requires **Hugo 0.158 or newer**. It uses the current template layout
 (`layouts/baseof.html`, `layouts/_partials/`, `layouts/_shortcodes/`, 0.146+),

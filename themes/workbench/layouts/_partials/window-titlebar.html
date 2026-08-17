@@ -9,11 +9,16 @@
            {{ partial "window-sizing.html" }}
          </section>
 
-       Takes the title string as its context. */ -}}
+       Takes the title string as its context.
+
+       The gadget set follows the Amiga User Interface Style Guide (Commodore-Amiga
+       Inc., 1991), which documents close, zoom, depth and sizing gadgets: close on
+       the left of the title bar, zoom and depth on the right, sizing in the bottom
+       right corner (see window-sizing.html). None of them do anything here. */ -}}
 <div class="wb-window-titlebar">
-  <span class="wb-window-gadget" style="border-left: none; border-right: 2px solid var(--wb-ink);" aria-hidden="true">&#9744;</span>
+  <span class="wb-window-gadget" style="border-left: none; border-right: 2px solid var(--wb-ink);" aria-hidden="true" title="Close">&#9744;</span>
   <h2 class="wb-window-title">{{ . }}</h2>
   <span class="wb-window-hatch" aria-hidden="true"></span>
-  <span class="wb-window-gadget" aria-hidden="true">&#9636;</span>
-  <span class="wb-window-gadget" aria-hidden="true">&#9635;</span>
+  <span class="wb-window-gadget" aria-hidden="true" title="Zoom">&#9636;</span>
+  <span class="wb-window-gadget" aria-hidden="true" title="Depth">&#9635;</span>
 </div>
