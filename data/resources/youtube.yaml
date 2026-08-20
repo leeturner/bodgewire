@@ -36,31 +36,25 @@ items:
     verified: true
 
   - name: "Adrian's Digital Basement"
-    url: ""
+    url: "https://www.youtube.com/@adriansdigitalbasement"
     description: "Board-level repair explained as it happens, across a wide range of 8- and 16-bit machines. Unusually good at saying why, not just what."
     tags: ["repair", "diagnostics"]
-    verified: false
+    verified: true
 
   - name: "Noel's Retro Lab"
-    url: ""
+    url: "https://www.youtube.com/@NoelsRetroLab"
     description: "Deep repairs and restorations, heavy on measurement and reasoning."
     tags: ["repair", "amiga"]
-    verified: false
-
-  - name: "RMC - The Cave"
-    url: ""
-    description: "Restoration and retro computing history, with a museum attached."
-    tags: ["restoration", "history"]
-    verified: false
+    verified: true
 
   - name: "Retro Recipes"
-    url: ""
-    description: "Amiga-heavy projects, upgrades and repairs."
+    url: "https://www.youtube.com/@RetroRecipes"
+    description: "Commodore and Amiga-heavy projects, upgrades and repairs."
     tags: ["amiga", "upgrades"]
-    verified: false
+    verified: true
 
   - name: "Jan Beta"
-    url: ""
+    url: "https://www.youtube.com/@JanBeta"
     description: "Recapping, cleaning and repair work, calmly explained."
     tags: ["recapping", "repair"]
-    verified: false
+    verified: true

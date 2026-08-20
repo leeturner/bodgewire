@@ -9,25 +9,13 @@ blurb: >
 
 items:
   - name: "AmigaKit"
-    url: ""
+    url: "https://www.amigakit.com/"
     description: "Amiga-specific parts, upgrades and accessories."
     tags: ["amiga", "specialist"]
-    verified: false
+    verified: true
 
-  - name: "Individual Computers"
-    url: ""
-    description: "Amiga hardware manufacturer -- replacement and upgrade boards."
-    tags: ["amiga", "specialist"]
-    verified: false
-
-  - name: "Mouser"
-    url: ""
-    description: "General component distributor -- passives, logic, connectors, sockets."
-    tags: ["components", "distributor"]
-    verified: false
-
-  - name: "Farnell"
-    url: ""
-    description: "General component distributor. UK stock, useful for next-day passives."
-    tags: ["components", "distributor", "uk"]
-    verified: false
+  - name: "Amiga Forever"
+    url: "https://www.amigaforever.com/"
+    description: "Amiga Forever is the official Amiga and AmigaOS preservation, emulation and support suite"
+    tags: ["amiga", "specialist", "AmigaOS"]
+    verified: true

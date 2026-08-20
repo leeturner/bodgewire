@@ -19,19 +19,19 @@ items:
     verified: true
 
   - name: "Amiga Test Kit"
-    url: "https://github.com/keirf/Amiga-Test-Kit"
+    url: "https://github.com/keirf/amiga-stuff"
     description: "Bootable hardware test suite -- memory, CIA, floppy, keyboard, joystick ports."
     tags: ["diagnostics", "open source"]
-    verified: false
+    verified: true
 
   - name: "DiagROM"
-    url: ""
+    url: "https://www.diagrom.com/"
     description: "Diagnostic ROM that runs when the machine is too broken to boot anything else. Widely regarded as essential for exactly this kind of repair."
     tags: ["diagnostics", "rom"]
-    verified: false
+    verified: true
 
   - name: "Greaseweazle"
     url: "https://github.com/keirf/greaseweazle"
     description: "USB tool for reading and writing floppy disks at flux level, including Amiga formats."
     tags: ["floppy", "imaging", "open source"]
-    verified: false
+    verified: true

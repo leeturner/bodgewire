@@ -14,13 +14,13 @@ items:
     url: "https://eab.abime.net/"
     description: "The main English-language Amiga forum. Long-running hardware repair threads, and people who have seen your fault before."
     tags: ["forum", "amiga"]
-    verified: false
+    verified: true
 
   - name: "AmiBay"
-    url: ""
+    url: "https://www.amibay.com/"
     description: "Buying, selling and trading Amiga hardware and parts."
     tags: ["marketplace", "parts"]
-    verified: false
+    verified: true
 
   - name: "CRG's Discord"
     url: "https://www.youtube.com/@CRG"
