@@ -30,6 +30,8 @@ enableGitInfo = true
   [params.socialImage]
     page = "/log/2026-08-17-out-of-the-cupboard"
     src = "full-motherboard.jpeg"
+    # Describes the picture, for og:image:alt on pages with no photo of their own.
+    alt = "The full Amiga 500+ motherboard out of its case, showing battery corrosion damage"
 
 [taxonomies]
   tag = "tags"

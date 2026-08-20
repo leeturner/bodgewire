@@ -19,12 +19,18 @@
          audience is other people's software. Cropped 1200x630 with a smart anchor,
          which matters because the board photographs are a mix of landscape and
          portrait. */ -}}
-  {{- with partial "og-image.html" . }}
+  {{- $og := partial "og-image.html" . }}
+  {{- with $og.img }}
     {{- $card := .Fill "1200x630 smart jpg q85" }}
     <meta property="og:image" content="{{ $card.Permalink }}">
     <meta property="og:image:width" content="{{ $card.Width }}">
     <meta property="og:image:height" content="{{ $card.Height }}">
-    <meta property="og:image:alt" content="{{ $.Title }} — {{ site.Title }}">
+    {{- /* Describes the picture, not the page. Omitted rather than filled with the
+           page title, which would be read out in place of the image and tell a
+           screen reader nothing it does not already have. */ -}}
+    {{- with $og.alt }}
+    <meta property="og:image:alt" content="{{ . }}">
+    {{- end }}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ $card.Permalink }}">
   {{- else }}

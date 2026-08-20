@@ -1,14 +1,22 @@
-{{- /* Resolves the social card image for a page, returning an image resource or
-       nothing. Precedence:
+{{- /* Resolves the social card image for a page. Returns a dict:
+
+         img  an image resource, or false if none could be resolved
+         alt  alt text describing the image, or "" if not known
+
+       Image precedence:
 
          1. `socialImage` in the page's front matter -- a filename in the page's own
-            bundle. Use when the image that reads best cropped to 1200x630 is not
-            the one bundle order happens to pick.
-         2. The first entry in the page's own `photos` front matter -- so machine
-            and chip pages advertise the photo they already feature.
+            bundle, paired with `socialImageAlt`. Use when the image that reads best
+            cropped to 1200x630 is not the one bundle order happens to pick.
+         2. The first entry in the page's own `photos` front matter -- so machine and
+            chip pages advertise the photo they already feature, and reuse its alt.
          3. The first image in the page's own bundle. This is alphabetical by
             filename and therefore arbitrary -- override with (1) if it matters.
          4. The site-wide fallback in [params.socialImage].
+
+       Alt text describes the picture, not the page: "og:image:alt" is read out in
+       place of the image, so a page title there is worse than nothing. Where no alt
+       is known the caller omits the tag rather than inventing one.
 
        Never copies an image: every route resolves to a resource that already lives
        in some bundle, exactly like the on-page galleries.
@@ -16,20 +24,25 @@
        This partial uses `return`, so it must emit no output -- hence the tight
        whitespace trimming on every action. */ -}}
 {{- $img := false -}}
+{{- $alt := "" -}}
 {{- with .Params.socialImage -}}
   {{- $img = $.Resources.GetMatch . -}}
+  {{- $alt = or $.Params.socialImageAlt "" -}}
 {{- end -}}
 {{- if not $img -}}
-{{- with .Params.photos -}}
-  {{- $photo := index . 0 -}}
-  {{- if $photo.page -}}
-    {{- with site.GetPage $photo.page -}}
-      {{- $img = .Resources.GetMatch $photo.src -}}
+  {{- with .Params.photos -}}
+    {{- $photo := index . 0 -}}
+    {{- if $photo.page -}}
+      {{- with site.GetPage $photo.page -}}
+        {{- $img = .Resources.GetMatch $photo.src -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $img = $.Resources.GetMatch $photo.src -}}
     {{- end -}}
-  {{- else -}}
-    {{- $img = $.Resources.GetMatch $photo.src -}}
+    {{- if $img -}}
+      {{- $alt = or $photo.alt "" -}}
+    {{- end -}}
   {{- end -}}
-{{- end -}}
 {{- end -}}
 {{- if not $img -}}
   {{- with .Resources.ByType "image" -}}
@@ -41,6 +54,9 @@
     {{- with site.GetPage .page -}}
       {{- $img = .Resources.GetMatch site.Params.socialImage.src -}}
     {{- end -}}
+    {{- if $img -}}
+      {{- $alt = or site.Params.socialImage.alt "" -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return $img -}}
+{{- return dict "img" $img "alt" $alt -}}
