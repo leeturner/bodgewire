@@ -8,18 +8,7 @@ tags: ["battery damage", "cleaning", "getting started", "kickstart rom"]
 # Social card image. Without this, bundle order picks alphabetically and a macro
 # close-up ends up as the link preview; the whole board reads better at 1200x630.
 socialImage: "full-motherboard.jpeg"
-# What I watched around this entry. `note` is what it gave me -- fill it in after
-# watching, not before. status: watched | queued
-videos:
-  - title: "Amiga 500+ Gary and Board repairs"
-    channel: ""
-    url: "https://www.youtube.com/watch?v=agAn9Er2v1E"
-    published: "2024-03-31"
-    status: "queued"
-    note: >
-      Same machine, same fault. Notably the owner lost socket positions and several
-      of Gary's legs while removing it for cleaning -- which is the exact operation
-      I have already done, apparently more luckily than I realised.
+socialImageAlt: "The full Amiga 500+ motherboard out of its case, sitting on a black surface"
 ---
 
 The Amiga has come back out of storage, and this is where the documenting starts —

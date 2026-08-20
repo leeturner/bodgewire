@@ -58,14 +58,10 @@ enableGitInfo = true
     pageRef = "/reference"
     weight = 30
   [[menus.main]]
-    name = "Watched"
-    pageRef = "/watched"
-    weight = 40
-  [[menus.main]]
     name = "Resources"
     pageRef = "/resources"
-    weight = 50
+    weight = 40
   [[menus.main]]
     name = "About"
     pageRef = "/about"
-    weight = 60
+    weight = 50
