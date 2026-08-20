@@ -203,12 +203,42 @@ publishing-side adoption is common but consuming-side adoption is unproven — n
 major crawler has committed to fetching `/llms.txt`, and Google has said it does
 not use it. Check the current state before assuming benefit.
 
-## Before going live
+## Deployment
 
-- [ ] Register the domain and update `baseURL` in `config/_default/config.toml`.
-- [ ] Add `static/CNAME` containing the domain, and configure GitHub Pages.
-- [ ] Set Settings → Actions → General → Workflow permissions to *Read and write*,
-      which the deploy step needs.
-- [ ] Set `enableGitInfo = true` once there is commit history.
-- [ ] Check every `verified: false` resource URL, or delete the entry.
+`bodgewire.dev`, built by `.github/workflows/gh-pages.yml` on every push to `main`
+and published to the `gh-pages` branch by `peaceiris/actions-gh-pages`.
+
+The custom domain lives in `static/CNAME`, not in the Pages settings. It has to:
+the deploy action replaces the whole contents of `gh-pages` on every run, so a
+`CNAME` written there by the GitHub UI would survive exactly until the next push
+and the domain would silently unset itself. Keeping it in `static/` means Hugo
+copies it into `public/` on every build. The same is true of the other three sites
+in this workspace.
+
+DNS at the registrar, for the apex:
+
+    A     @   185.199.108.153
+    A     @   185.199.109.153
+    A     @   185.199.110.153
+    A     @   185.199.111.153
+    AAAA  @   2606:50c0:8000::153
+    AAAA  @   2606:50c0:8001::153
+    AAAA  @   2606:50c0:8002::153
+    AAAA  @   2606:50c0:8003::153
+    CNAME www leeturner.github.io.
+
+`.dev` is on the HSTS preload list, which browsers ship with. There is no HTTP
+fallback for this domain — until GitHub has issued the certificate, the site does
+not load at all rather than loading insecurely. That is a few minutes to a few
+hours after DNS resolves, and *Enforce HTTPS* in Settings → Pages has to be ticked
+once it becomes available.
+
+Settings → Actions → General → Workflow permissions must be *Read and write* for
+the deploy step to push to `gh-pages`.
+
+## Still to do
+
 - [ ] Rewrite the seeded first log entry and About page in your own words.
+- [ ] Check `measurements.yaml` — the PSU rail figures are assumptions, not readings.
+- [ ] Fill in the Gary reference page's open *Failure modes* section and drop
+      `stub: true` once it stands on its own.
